@@ -1,0 +1,127 @@
+/* ==========================================================
+   Uzma Yakub — Portfolio stylesheet (pure CSS3, no JavaScript)
+   1. Design tokens   2. Base   3. Layout helpers   4. Nav + hero
+   5. Questions   6. Skills   7. Impact   8. Experience
+   9. Work gallery + carousels   10. Contact   11. Responsive
+   ========================================================== */
+
+/* 1. DESIGN TOKENS — the palette lives here; change once, updates everywhere */
+:root {
+  --rose: #C58B72;        /* primary accent: dusty rose beige */
+  --peach: #E3B49A;       /* light peach beige: soft fills, dots, borders */
+  --mocha: #9B625C;       /* muted mocha rose: buttons, links, dark bands */
+  --mocha-deep: #7E4D48;  /* hover state for mocha */
+  --ink: #2A1B18;         /* high-contrast body text */
+  --ink-soft: #5B4742;    /* secondary text (still passes AA on paper) */
+  --paper: #FBF6F1;       /* page background */
+  --sand: #F3E6DC;       /* alternate section background */
+  --line: #E8D3C5;       /* hairlines and card borders */
+  --serif: "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  --wrap: 1120px;
+}
+
+/* 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.65 var(--sans); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--mocha); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--mocha); text-underline-offset: 3px; }
+a:hover { color: var(--mocha-deep); }
+:focus-visible { outline: 3px solid var(--mocha); outline-offset: 3px; border-radius: 4px; }
+
+/* 3. LAYOUT HELPERS — every section centres its content in a max-width wrapper */
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.alt { background: var(--sand); }
+.lead { font-size: 1.15rem; color: var(--ink-soft); }
+
+/* 4. NAVIGATION + HERO */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .7rem 0; }
+.brand { font: 700 1.2rem var(--serif); color: var(--ink); text-decoration: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+.nav li a { color: var(--ink); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+.nav li a:hover { color: var(--mocha); border-color: var(--rose); }
+
+.hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 6vw, 4.5rem); align-items: center; }
+.meta { color: var(--ink-soft); font-size: .95rem; margin-bottom: 1.2rem; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.2rem); color: var(--mocha); margin-bottom: .1em; }
+.hero h1 span { display: block; font: 600 clamp(1.3rem, 3vw, 1.8rem) var(--sans); color: var(--rose); margin-top: .25em; }
+.role { font: 600 clamp(1.1rem, 2.4vw, 1.4rem) var(--serif); margin: 1rem 0 .3rem; }
+.skills-line { color: var(--ink-soft); margin-bottom: 1.4rem; }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.btn { display: inline-block; padding: .75rem 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--mocha); transition: background .2s, color .2s, transform .2s; }
+.btn-primary { background: var(--mocha); color: #fff; }
+.btn-primary:hover { background: var(--mocha-deep); border-color: var(--mocha-deep); color: #fff; transform: translateY(-2px); }
+.btn-ghost { color: var(--mocha); }
+.btn-ghost:hover { background: var(--peach); color: var(--ink); transform: translateY(-2px); }
+
+/* Arch-shaped portrait frame echoes the oval avatar */
+.portrait { background: var(--peach); border-radius: 999px 999px 28px 28px; padding: 1.2rem 1.2rem 0; max-width: 380px; margin-inline: auto; overflow: hidden; }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 999px 999px 0 0; background: #000; }
+.portrait p { background: var(--mocha); color: #fff; margin: 0 -1.2rem; padding: 1rem 1.4rem; font: italic 1.05rem var(--serif); max-width: none; }
+
+/* 5. FIVE QUESTIONS */
+.questions { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 0; }
+.questions li { counter-increment: q; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem; font: 600 1.15rem/1.35 var(--serif); transition: border-color .2s, transform .2s; }
+.questions li::before { content: counter(q); display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .8rem; border-radius: 50%; background: var(--rose); color: var(--ink); font: 700 1rem var(--sans); }
+.questions li:hover { border-color: var(--rose); transform: translateY(-4px); }
+
+/* 6. SKILL CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.card { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--rose); border-radius: 18px; padding: 1.6rem; transition: box-shadow .25s, transform .25s, border-color .25s; }
+.card:hover { transform: translateY(-5px); border-top-color: var(--mocha); box-shadow: 0 14px 28px rgba(155, 98, 92, .18); }
+.card h3 { color: var(--mocha); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.chips li { background: var(--sand); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; }
+
+/* 7. IMPACT STRIP — dark mocha band, light text */
+.impact { background: var(--mocha); color: #fff; padding: 3rem 0; }
+.impact ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.impact strong { display: block; font: 700 clamp(2.2rem, 5vw, 3.2rem)/1 var(--serif); color: var(--peach); }
+
+/* 8. EXPERIENCE TIMELINE (a true sequence, so it is ordered by date) */
+.timeline { list-style: none; margin: 2rem 0 0; padding: 0 0 0 1.6rem; border-left: 3px solid var(--peach); }
+.timeline li { position: relative; margin-bottom: 1.8rem; }
+.timeline li::before { content: ""; position: absolute; left: calc(-1.6rem - 9px); top: .45rem; width: 15px; height: 15px; border-radius: 50%; background: var(--rose); border: 3px solid var(--paper); transition: transform .2s; }
+.timeline li:hover::before { transform: scale(1.35); }
+.timeline h3 { margin: 0; }
+.timeline .when { color: var(--mocha); font-weight: 600; font-size: .95rem; margin: .1rem 0 .4rem; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+
+/* 9. WORK GALLERY + CAROUSELS */
+.group { margin-top: 3rem; }
+.gallery { columns: 4 220px; column-gap: 1rem; }
+figure { margin: 0 0 1rem; break-inside: avoid; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: box-shadow .25s, transform .25s; }
+figure:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(155, 98, 92, .2); }
+figure a { display: block; overflow: hidden; }
+figure img { width: 100%; transition: transform .35s; }
+figure:hover img { transform: scale(1.04); }
+figcaption { padding: .6rem .8rem; font-size: .88rem; color: var(--ink-soft); }
+.track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-color: var(--rose) var(--sand); }
+.track figure { flex: 0 0 clamp(210px, 62vw, 300px); margin: 0; scroll-snap-align: start; }
+
+/* 10. CONTACT */
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; list-style: none; padding: 0; margin: 2rem 0 1.5rem; }
+.contact-list a { display: block; height: 100%; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 1.4rem; color: var(--ink); text-decoration: none; transition: background .2s, border-color .2s, transform .2s; overflow-wrap: anywhere; }
+.contact-list a:hover { background: var(--peach); border-color: var(--rose); transform: translateY(-4px); }
+.contact-list b { display: block; font: 700 1.2rem var(--serif); color: var(--mocha); }
+footer { background: var(--ink); color: var(--paper); padding: 1.6rem 0; font-size: .95rem; }
+footer p { margin: 0; max-width: none; }
+
+/* 11. RESPONSIVE — stack the hero, tighten the nav on small screens */
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .portrait { order: -1; max-width: 260px; }
+  .nav ul { gap: .1rem 1rem; font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+h3 small { font: 400 .9rem var(--sans); color: var(--ink-soft); }
