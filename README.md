@@ -9,6 +9,8 @@
   📍 Sylhet, Bangladesh &nbsp;|&nbsp; 🕒 Remote Availability: 7:00 PM – 2:00 AM BD (US • UK • Canada • EU Aligned)
 </p>
 
+* ![Logo](assests/index_page_view.png)
+
 ---
 
 ## 💼 What I Do
